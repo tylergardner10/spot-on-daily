@@ -1929,7 +1929,9 @@
             "kind": "injury"
           }
         ],
-        "reworked": "2026-10-30"
+        "reworked": "2026-10-30",
+        "date": "2026-12-16",
+        "scheduledBy": "random"
       },
       {
         "id": "nfl-0018",
