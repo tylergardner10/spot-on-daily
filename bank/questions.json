@@ -3981,7 +3981,9 @@
             "kind": "recent"
           }
         ],
-        "reworked": "2026-10-30"
+        "reworked": "2026-10-30",
+        "date": "2026-12-18",
+        "scheduledBy": "random"
       },
       {
         "id": "nfl-0035",
