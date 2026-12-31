@@ -1,11 +1,13 @@
-# Every morning, schedule the coming 14 days and commit bank/bank.js.
-# The push makes Netlify rebuild, so the live site never runs out of sets.
+# Every Monday, schedule the coming 21 days and commit bank/bank.js.
+# The push makes Netlify rebuild. Each publish costs 15 Netlify credits (shared by all of Tyler's
+# sites), so this runs weekly, not daily, and pushes nothing when the schedule hasn't changed.
+# 21 days ahead means two missed runs in a row still leave the site with sets.
 # Uses only sets already verified in questions.json; it never fetches new answers.
 name: Refresh daily schedule
 
 on:
   schedule:
-    - cron: "0 9 * * *"   # 09:00 UTC = 4-5 am US Eastern
+    - cron: "0 9 * * 1"   # Mondays, 09:00 UTC = 4-5 am US Eastern
   workflow_dispatch:       # "Run workflow" button on GitHub
 
 permissions:
@@ -21,7 +23,7 @@ jobs:
           python-version: "3.11"
       - run: pip install requests
       - name: Schedule and export
-        run: python bank/spot_on_bank.py export --days 14
+        run: python bank/spot_on_bank.py export --days 21
       - name: Commit if anything changed
         run: |
           if git diff --quiet; then
@@ -32,3 +34,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Refresh daily schedule"
           git push
+      # Last, so new sets are already live: a failed job makes GitHub email Tyler.
+      - name: Warn if questions are running low
+        run: python bank/spot_on_bank.py low --days 21

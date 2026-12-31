@@ -50,7 +50,11 @@ verified sets are added. Only league leaders get an automatic fact. Nothing alre
 `--no-check` skips the checks, `--seed` fixes the shuffle, `--since` / `--to` limit the seasons.
 
 Leaderboard sources and earliest season: NFL nflverse (1999), MLB Stats API (1960),
-NHL stats API (1985-86), NBA stats.nba.com season totals (1996-97; slow, the site needs pauses).
+NHL site leader lists (api-web.nhle.com, 1985-86), NBA stats.nba.com season totals (1996-97; slow, the site needs pauses).
+
+## Running low
+`python spot_on_bank.py low` shows how many sets each sport has left and fails if any can't cover the next 21 days.
+The weekly GitHub job runs it last, so a failed "Refresh daily schedule" email means: run `generate`, then push.
 
 ## Other commands
 - `python spot_on_bank.py find "Dave Schultz" --league NHL` lists player IDs. If a name matches
