@@ -81,7 +81,7 @@ def main():
         elif unbroken:
             last_full = day
     if last_full:
-        print("Every sport has a set through %s (the daily GitHub job keeps this two weeks ahead)." % last_full)
+        print("Every sport has a set through %s (the weekly GitHub job keeps this two to three weeks ahead)." % last_full)
     else:
         print("  WARNING  today is missing sets")
     for g in gaps:

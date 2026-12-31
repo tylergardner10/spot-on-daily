@@ -13,8 +13,11 @@ Goal: publish as a website, later monetize with ads or a subscription.
   spotondaily.netlify.app 301-redirects there.
 - Deploying: commit and push to `main` on GitHub; Netlify builds and publishes in about a minute.
   Roll back from Netlify Deploys (Publish an earlier deploy) or `git revert` + push.
-- `.github/workflows/refresh-schedule.yml`: daily at 09:00 UTC runs `export` and commits bank.js + questions.json,
-  so the schedule stays 14 days ahead. Pull before working locally. New sets still come from `make` / `generate` locally.
+- `.github/workflows/refresh-schedule.yml`: Mondays at 09:00 UTC runs `export --days 21` and commits bank.js + questions.json,
+  so the schedule stays 2-3 weeks ahead. Weekly on purpose: every push to `main` is a Netlify publish (15 credits, shared
+  with Tyler's other sites). It pushes nothing if the schedule didn't change, and its last step (`low`) fails when a sport
+  can't cover the next 21 days, so GitHub emails Tyler. Pull before working locally. New sets still come from
+  `make` / `generate` locally (stats.nba.com often blocks cloud servers).
 - Local preview: `.claude/launch.json` (python http.server on 8765), open /game/ or /site/ after `python publish.py`.
 
 ## Game rules (keep these unless told otherwise)
@@ -29,7 +32,7 @@ Goal: publish as a website, later monetize with ads or a subscription.
 - No speed bonus.
 - One set per sport per day, same for everyone. Puzzle #1 = Oct 15, 2026 (local date).
   Each set has a `date` in questions.json. Hand-made sets (`make`) take their date; every other day gets a random
-  verified set from the pool (`schedule`, also run by `export`, 14 days ahead). A set plays once, then is retired.
+  verified set from the pool (`schedule`, also run by `export`; the weekly job goes 21 days ahead). A set plays once, then is retired.
   A hand-made set that fails verification gets a random backup until it's fixed. A sport with no set that day is greyed out.
   Finished sets lock with a countdown to midnight; progress saves after every answer.
 - Saved locally (localStorage key `spotOnDaily:v1`): today's answers, per-sport played/avg/best/streak.
@@ -68,12 +71,13 @@ Goal: publish as a website, later monetize with ads or a subscription.
 - No league logos or team names in art.
 
 ## Open items
-- Pools: `generate --league all` (Oct 15) gave every sport about 20 verified sets, so each has a set every day through
-  early November. Top up with `generate --league <sport> --count N` before a pool runs dry (`schedule` warns).
-  NBA generation starts at 1996-97 (stats.nba.com season totals).
+- Pools: every sport ran dry in Dec 2026 (the site had no sets for weeks). Refilled Dec 31, 2026: enough sets for about
+  4 weeks (NHL 28, Mixed 34, NBA 35, NFL 37, MLB 45). Top up with `generate --league <sport> --count N` when the weekly
+  job emails that a sport is low. The player cap limits one run to roughly 10-40 sets, so run it again once those are dated.
+  Easy questions use the top 5 per season for NFL and NHL (top 3 ran dry). NBA starts at 1996-97 (stats.nba.com totals).
 - Mismatches are settled by a third source (Wikipedia, which cites Sports Reference): the wrong value is kept
   under `overridden`. nflverse drifts a few units on pre-2010 seasons; ESPN missed MLB's 1999 Hack Wilson revision.
-- Answers for the next 14 days are readable in bank.js (fine for friends; hiding them needs a server).
+- Answers for the next 3 weeks are readable in bank.js (fine for friends; hiding them needs a server).
 - Analytics: Google Analytics 4 (`GA_ID` in game/index.html head; loads only on spotondaily.com). Events: set_start,
   set_complete (sport, score), share (sport, method).
 - Not built yet: backend (percentiles, leaderboards), ads, "report an issue" link, suggestion review command.
